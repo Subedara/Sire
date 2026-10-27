@@ -1,0 +1,3 @@
+/home/abd2/subedara/cppproject/newproglang/build/CMakeFiles/subedaraslanguage.dir
+/home/abd2/subedara/cppproject/newproglang/build/CMakeFiles/edit_cache.dir
+/home/abd2/subedara/cppproject/newproglang/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,30 @@
+#pragma once
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+enum TOKEN { NUMBER = 1, OPERATOR, CONSTANT, TOKEN_EOF };
+
+class Parser {
+private:
+  std::vector<std::pair<TOKEN, std::string>> tokens;
+  size_t curr;
+
+  std::unordered_map<std::string, float> binding_powers;
+
+  std::pair<TOKEN, std::string> peek() const;
+  std::pair<TOKEN, std::string> advance();
+  bool is_end() const;
+  bool match(TOKEN token_type);
+
+  void parse_expression();
+
+  float get_binding_power(const std::string &op) const;
+
+public:
+  explicit Parser(const std::vector<std::pair<TOKEN, std::string>> &tokens);
+  void parse();
+};
